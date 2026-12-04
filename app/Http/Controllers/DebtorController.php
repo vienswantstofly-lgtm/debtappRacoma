@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Debtor;
+use Illuminate\View\View;
+
+class DebtorController extends Controller
+{
+    public function index(): View
+    {
+        $debtors = Debtor::orderBy('id')->paginate(25);
+
+        return view('debtors.index', ['debtors' => $debtors]);
+    }
+
+    public function show(Debtor $debtor): View
+    {
+        $loans = $debtor->loans()->orderBy('id')->get();
+
+        return view('debtors.show', [
+            'debtor' => $debtor,
+            'loans' => $loans,
+        ]);
+    }
+}
